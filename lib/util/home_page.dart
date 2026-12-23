@@ -10,6 +10,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  //text controller
+  final _controller = TextEditingController();
+
   List toDoList = [
     ["Make Tutorials", false],
     ["hamination", false],
@@ -22,24 +25,44 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  //save task
+  void saveNewTask() {
+    setState(() {
+      toDoList.add([_controller.text, false]);
+      _controller.clear();
+    });
+    Navigator.of(context).pop();
+  }
+
   //create new task
   void createNewTask() {
     showDialog(
       context: context,
       builder: (context) {
-        return DialogBox();
+        return DialogBox(
+          controller: _controller,
+          onSave: saveNewTask,
+          onCancle: () => Navigator.of(context).pop(),
+        );
       },
-    ); 
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.yellow[200],
-      appBar: AppBar(backgroundColor: Colors.amber, title: Text('TODO')),
+      backgroundColor: Colors.blue[50],
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        centerTitle: true,
+        title: Text(
+          'TODO',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.yellow,
-        
+        backgroundColor: Colors.blue,
+
         onPressed: createNewTask,
         child: Icon(Icons.add),
       ),

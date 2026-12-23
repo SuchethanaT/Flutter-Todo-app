@@ -22,14 +22,14 @@ TodoTitle({
       child: Container(
         padding: EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Colors.yellow,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
             //check box
 
-            Checkbox(value: taskCompleted, onChanged: onChanged,activeColor: Colors.black,),
+            Checkbox(value: taskCompleted, onChanged: onChanged,activeColor: const Color.fromARGB(255, 255, 0, 0),),
             Text(
             taskName,
             style: TextStyle(decoration: taskCompleted? TextDecoration.lineThrough : TextDecoration.none  ) ,),
