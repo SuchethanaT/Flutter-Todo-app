@@ -38,6 +38,8 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: Colors.yellow[200],
       appBar: AppBar(backgroundColor: Colors.amber, title: Text('TODO')),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.yellow,
+        
         onPressed: createNewTask,
         child: Icon(Icons.add),
       ),
