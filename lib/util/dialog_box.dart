@@ -19,10 +19,15 @@ class DialogBox extends StatelessWidget {
         child: Column(
           children: [
             TextField(
+              
               controller: controller,
               decoration: InputDecoration(
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
+                  
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.blue),borderRadius: BorderRadius.circular(15),
                 ),
                 hintText: "Add a Task",
               ),

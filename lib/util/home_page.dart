@@ -48,6 +48,12 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void deleteTask(int index) {
+    setState(() {
+      toDoList.removeAt(index);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +70,7 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.blue,
 
         onPressed: createNewTask,
-        child: Icon(Icons.add),
+        child: Icon(Icons.add ,color: Colors.white,),
       ),
 
       body: ListView.builder(
@@ -74,6 +80,7 @@ class _HomePageState extends State<HomePage> {
             taskName: toDoList[index][0],
             taskCompleted: toDoList[index][1],
             onChanged: (value) => checkboxChanges(value, index),
+            deleteFunction: (context) => deleteTask(index),
           );
         },
       ),
